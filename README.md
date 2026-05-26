@@ -1,4 +1,6 @@
-# **College Help Desk - RAG Based AI Query System**
+# **College Help Desk - RAG Based AI Query System** 
+
+# LIVE ON GCP: http://34.93.131.200:8080
 
 [![Java](https://img.shields.io/badge/Java-21-blue.svg)](https://www.java.com)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen.svg)](https://spring.io/projects/spring-boot)
