@@ -1,4 +1,6 @@
-# **College Help Desk - RAG Based AI Query System**
+# **College Help Desk - RAG Based AI Query System** 
+
+# LIVE ON GCP: http://34.93.131.200:8080
 
 [![Java](https://img.shields.io/badge/Java-21-blue.svg)](https://www.java.com)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen.svg)](https://spring.io/projects/spring-boot)
@@ -32,6 +34,7 @@ The system is built as a **monolithic backend application** while internally lev
 * Currently, can answer queries related to:
   - IIIT Bhopal notices
   - Faculty information
+  - Scholarship documents
 * Chat-based interaction with conversation tracking
 * Periodic ingestion of latest notices (every 6 hours)
 * Manual ingestion of faculty portfolio data
@@ -56,6 +59,7 @@ The system is built as a **monolithic backend application** while internally lev
 
 * **Notices:** Automatically fetched every 6 hours, filter for only those notices which were not processed according to last_processed_date variable
 * **Faculty:** Manually ingested via API
+* **Scholarship** Manually ingested via json body
 
 ## **Storage Strategy**
 
@@ -191,4 +195,9 @@ Currently, the system supports:
 docker-compose down -v
 ```
 
+<img width="786" height="360" alt="image" src="https://github.com/user-attachments/assets/d78d8368-bc4d-417b-953e-7b74c57d0565" />
+
+<img width="943" height="416" alt="image" src="https://github.com/user-attachments/assets/6a7e7832-9445-4400-82e7-acbec2b8c7aa" />
+
+<img width="941" height="898" alt="image" src="https://github.com/user-attachments/assets/97274b87-4fa6-4108-9b53-4c15edf4acf9" />
 
