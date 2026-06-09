@@ -145,8 +145,12 @@
     const inp = document.getElementById('user-input');
     const modelSelect = document.getElementById('model-select');
 
-    const API_BASE = 'http://localhost:8080';
-    let conversationId = crypto.randomUUID();
+    const API_BASE = 'http://34.93.131.200:8080';
+    let conversationId = generateConversationId();
+
+    function generateConversationId() {
+        return 'conv-' + Date.now() + '-' + Math.random().toString(36).substring(2, 10);
+    }
 
     function ts(){ return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); }
     function scrollEnd(){ log.scrollTop = log.scrollHeight; }
@@ -265,7 +269,7 @@
     }
 
     function newChat(){
-        conversationId = crypto.randomUUID();
+        conversationId = generateConversationId();
         log.innerHTML = `<div class="welcome" id="welcome"><div class="w-icon"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div><h3>Welcome to IIIT Bhopal Help Desk</h3><p>Ask any question about admissions, academics, hostel, fees, or campus life.</p></div>`;
         inp.value='';
     }
