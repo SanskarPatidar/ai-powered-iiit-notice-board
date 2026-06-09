@@ -195,4 +195,9 @@ Currently, the system supports:
 docker-compose down -v
 ```
 
+<img width="786" height="360" alt="image" src="https://github.com/user-attachments/assets/d78d8368-bc4d-417b-953e-7b74c57d0565" />
+
+<img width="943" height="416" alt="image" src="https://github.com/user-attachments/assets/6a7e7832-9445-4400-82e7-acbec2b8c7aa" />
+
+<img width="941" height="898" alt="image" src="https://github.com/user-attachments/assets/97274b87-4fa6-4108-9b53-4c15edf4acf9" />
 
