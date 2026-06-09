@@ -31,9 +31,11 @@ services:
 
       # config otherwise elasticvue browser access will complain
       - http.cors.enabled=true
-      - http.cors.allow-origin=http://localhost:8081
+      - http.cors.allow-origin=http://localhost:8081 # WE NEED TO CHANGE THIS TO THE INTERNAL IP ADDRESS OF THE HOST MACHINE IF NOT RUNNING DOCKER ON LOCALHOST
       - http.cors.allow-headers=Authorization,Content-Type,X-Requested-With
       - http.cors.allow-credentials=true
+    volumes:
+      - elastic-data:/usr/share/elasticsearch/data
 
   # Elasticvue service: web interface for Elasticsearch
   elasticvue:
@@ -49,6 +51,7 @@ services:
     image: redis/redis-stack:latest
     ports:
       - 6379:6379
+      - 8001:8001
 
   college-help-desk:
     image: ${DOCKER_USERNAME}/college-help-desk:latest
@@ -64,3 +67,7 @@ services:
       - ELASTICSEARCH_HOST=${ELASTICSEARCH_HOST}
       - REDIS_HOST=${REDIS_HOST}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - JAVA_OPTS=-Xms256m -Xmx512m
+
+volumes:
+  elastic-data:

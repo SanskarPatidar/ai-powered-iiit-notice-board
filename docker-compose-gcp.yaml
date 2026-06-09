@@ -1,0 +1,94 @@
+# 127.0.0.1 (commonly referred to as localhost) is a special reserved "loopback" IP address used by computers to communicate exclusively with themselves.
+# It is ip equivalent to localhost
+# in port: section, ip required rather than "localhost"
+
+services:
+# Ollama service: will provide api access to both LLM and embedding model
+#  ollama:
+#    image: ollama/ollama:0.13.0
+#    ports:
+#      - 11434:11434
+#    container_name: ollama
+#    pull_policy: always
+#    tty: true
+#    restart: always
+#    volumes:
+#      - ./install-ollama-models.sh:/install-ollama-models.sh
+#    entrypoint: ["/usr/bin/bash", "/install-ollama-models.sh"]
+#    environment:
+#      - OLLAMA_KEEP_ALIVE=24h
+#      - OLLAMA_HOST=0.0.0.0
+#    networks:
+#      - ollama-docker
+
+# CORS is checked by Elasticsearch when it receives the request. It looks at the Origin header which the browser automatically sets to wherever it loaded Elasticvue from — which is http://localhost:8081 from your browser's perspective
+
+  # Elasticsearch service: will provide vector database functionality
+  elasticsearch:
+    container_name: elasticsearch
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.1.7
+    ports:
+      - "127.0.0.1:9200:9200" # we tunnel this too, then tell elasticvue to connect to localhost:9200 of my machine
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - xpack.security.enrollment.enabled=false
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+
+      # config otherwise elasticvue browser access will complain
+      - http.cors.enabled=true
+      - http.cors.allow-origin=http://127.0.0.1:8081,http://localhost:8081 # WE NEED TO CHANGE THIS TO THE LOCALHOST IP, WE WANT TO ALLOW PROCESS RUNNING LOCALLY, NOT ANY OTHER PROCESS
+      - http.cors.allow-headers=Authorization,Content-Type,X-Requested-With
+      - http.cors.allow-credentials=true
+    volumes:
+      - elastic-data:/usr/share/elasticsearch/data
+    networks:
+      - internal
+
+  # Elasticvue service: web interface for Elasticsearch
+  elasticvue: # WE ACCESS ELASTICVUE THROUGH SSH TUNNELING TO THE HOST MACHINE, SO WE NEED TO BIND IT TO THE INTERNAL IP ADDRESS OF THE HOST MACHINE
+    container_name: elasticvue
+    image: cars10/elasticvue
+    ports: # WE SET IT TO SUCH THAT ONLY PROCESS RUNNING LOCALLY CAN ACCESS ELASTICVUE
+      - "127.0.0.1:8081:8080" # "9200:9200" is same as "0.0.0.0:9200:9200" => not secure
+    depends_on:
+      - elasticsearch
+    networks:
+      - internal
+
+  redis-stack:
+    container_name: redis-stack
+    image: redis/redis-stack:latest
+    ports:
+      - "127.0.0.1:6379:6379"
+      - "127.0.0.1:8001:8001"
+    networks:
+      - internal
+    volumes:
+      - redis-data:/data
+
+  college-help-desk:
+    image: ${DOCKER_USERNAME}/college-help-desk:latest
+    container_name: college-help-desk
+    ports:
+      - 8080:8080 # exposed to 0.0.0.0
+    depends_on:
+      elasticsearch:
+        condition: service_started
+      redis-stack:
+        condition: service_started
+    environment:
+      - ELASTICSEARCH_HOST=${ELASTICSEARCH_HOST}
+      - REDIS_HOST=${REDIS_HOST}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - JAVA_OPTS=-Xms256m -Xmx512m
+    networks:
+      - internal
+
+volumes:
+  elastic-data:
+  redis-data:
+
+networks:
+  internal:
+    driver: bridge

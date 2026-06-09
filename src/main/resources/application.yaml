@@ -1,11 +1,14 @@
 spring:
   application:
     name: college-help-desk
-
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
   threads:
     virtual:
       enabled: true
-# Note: if embedding model changes, need to reingest the old data as each embedding model will produce different vectors of their own
+  # Note: if embedding model changes, need to reingest the old data as each embedding model will produce different vectors of their own
   ai:
     model:
       chat: google-genai
@@ -17,11 +20,11 @@ spring:
           options:
             model: gemini-3.1-flash-lite-preview
 
-#    ollama:
-#      base-url: http://localhost:11434
-#      embedding:
-#        options:
-#          model: nomic-embed-text
+    #    ollama:
+    #      base-url: http://localhost:11434
+    #      embedding:
+    #        options:
+    #          model: nomic-embed-text
 
     retry:
       max-attempts: 10

@@ -35,6 +35,9 @@ services:
       - http.cors.allow-headers=Authorization,Content-Type,X-Requested-With
       - http.cors.allow-credentials=true
 
+    volumes:
+      - elastic-data:/usr/share/elasticsearch/data
+
   # Elasticvue service: web interface for Elasticsearch
   elasticvue:
     container_name: elasticvue
@@ -49,6 +52,8 @@ services:
     image: redis/redis-stack:latest
     ports:
       - 6379:6379
+      - 8001:8001
+    # No CORS configuration needed for Redis Stack
 
   college-help-desk:
     build:
@@ -67,3 +72,7 @@ services:
       - ELASTICSEARCH_HOST=${ELASTICSEARCH_HOST}
       - REDIS_HOST=${REDIS_HOST}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - JAVA_OPTS=-Xms256m -Xmx512m
+
+volumes:
+  elastic-data:
