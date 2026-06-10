@@ -1,7 +1,7 @@
 package com.sanskar.CollegeHelpDesk.controller;
 
 import com.sanskar.CollegeHelpDesk.model.ModelName;
-import com.sanskar.CollegeHelpDesk.model.QueryResponse;
+import com.sanskar.CollegeHelpDesk.dto.QueryResponse;
 import com.sanskar.CollegeHelpDesk.service.query.QueryOrchestrator;
 import lombok.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;

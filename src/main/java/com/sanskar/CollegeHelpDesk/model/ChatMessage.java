@@ -1,5 +1,6 @@
 package com.sanskar.CollegeHelpDesk.model;
 
+import com.sanskar.CollegeHelpDesk.dto.QueryResponse;
 import lombok.Builder;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.UserMessage;
