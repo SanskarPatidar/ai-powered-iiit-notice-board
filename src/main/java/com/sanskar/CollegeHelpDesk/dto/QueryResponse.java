@@ -1,7 +1,6 @@
-package com.sanskar.CollegeHelpDesk.model;
+package com.sanskar.CollegeHelpDesk.dto;
 
 import lombok.Builder;
-import lombok.EqualsAndHashCode;
 
 import java.util.Objects;
 

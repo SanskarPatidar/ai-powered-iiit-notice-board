@@ -1,6 +1,6 @@
 package com.sanskar.CollegeHelpDesk.service.cache;
 
-import com.sanskar.CollegeHelpDesk.model.QueryResponse;
+import com.sanskar.CollegeHelpDesk.dto.QueryResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
@@ -13,7 +13,6 @@ import org.springframework.stereotype.Repository;
 
 import java.time.Duration;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @Repository
